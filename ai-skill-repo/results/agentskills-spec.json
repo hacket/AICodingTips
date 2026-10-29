@@ -1,0 +1,50 @@
+{
+  "name": "Agent Skills 开放标准（agentskills.io）",
+  "owner": "最初由 Anthropic 开发（2025-10-16 随 Claude 功能发布，2025-12-18 正式发布为开放标准并上线 agentskills.io），现存放于独立 GitHub 组织 agentskills（agentskills/agentskills 仓库），日常治理仍由 Anthropic 团队主导（Client Showcase 收录与 logo 请求由 Anthropic 审核），未移交基金会；社区通过 GitHub Discussions、Issues 与官方 Discord 参与贡献",
+  "activity": "规范仓库 agentskills/agentskills：26.8k stars、1.98k forks（2026-10-29 查询），建仓 2025-12-16，最近代码 push 2026-08-09，issue 活跃（106 open）；文档站 agentskills.io 与官方 Discord 持续运营（2026-10 新开官方 Discord，公告见 discussions/273）；关联官方示例库 anthropics/skills 184.7k stars、21.8k forks、更新至 2026-10-28；第三方生态 vercel-labs/skills 37.1k stars、更新至 2026-10-29",
+  "scale": "规范本体极小：6 个 frontmatter 字段 + 一份约 260 行规范文档 + skills-ref 参考库；官方 Client Showcase 收录 46 个兼容客户端；第三方 CLI vercel-labs/skills（npx skills）支持安装到 80 个 agent；官方示例库 anthropics/skills 含 19 个 skill 目录",
+
+  "dir_structure": "skill 即一个目录，SKILL.md 必需（YAML frontmatter + Markdown 正文）；约定可选目录：scripts/（自包含可执行代码）、references/（按需加载的参考文档，如 REFERENCE.md、领域文件）、assets/（模板/图片/查表数据）；允许任意附加文件与目录；name 字段必须与父目录名一致；文件引用用相对路径且保持一层深度、避免深层引用链",
+
+  "frontmatter_fields": "共 6 个字段（2 必填 + 4 可选）：\n【必填】\n1. name：1-64 字符；仅小写字母数字与连字符；不得以连字符开头/结尾、不得连续连字符；必须与父目录名一致（如 pdf-processing）\n2. description：1-1024 字符；需同时说明做什么与何时使用，并包含帮助 agent 识别相关任务的关键词；这是触发的唯一依据\n【可选】\n3. license：许可证名或指向内嵌许可文件的引用（如 'Proprietary. LICENSE.txt has complete terms'）\n4. compatibility：1-500 字符；环境要求（目标产品、系统包、网络访问等）；官方注明大多数 skill 不需要此字段\n5. metadata：string→string 自由键值映射，供客户端存放规范外属性；官方建议键名加前缀避免冲突（示例即放 author 与 version）\n6. allowed-tools：空格分隔的预批准工具串（如 'Bash(git:*) Bash(jq:*) Read'）；标注为实验性，各端支持程度不一\n规范哲学：刻意极简，CONTRIBUTING 明言'往规范里加东西远比删容易'，新增字段门槛极高；扩展需求引导进 metadata 而非新字段",
+
+  "description_style": "description 是唯一跨端通用触发依据，启动时仅加载 name+description（官方实现指南给出每 skill 约 50-100 tokens 的常驻预算）；官方优化指南要点：用祈使句开头（'Use this skill when...'）；描述用户意图而非内部实现；宁可'过分主动'——显式列出适用场景，包括用户没点名领域的情形（'even if they don't explicitly mention CSV'）；几句话到一小段即可，硬上限 1024 字符；反例 'Helps with PDFs.'；关键洞察：agent 通常只为超出自身能力边界的任务（陌生 API、领域流程、罕见格式）查 skill，单步简单请求即使描述匹配也不触发",
+
+  "spec_conformance": "只用 6 规范字段的 skill 可原样分发到所有渠道：Claude Code 任意层级（全部接受 6 字段无需修改）、claude.ai 网页上传、Anthropic Skills API、package_skill.py 打包（anthropics/skills）、以及全部 46 个 showcase 客户端与 npx skills 覆盖的 80 个 agent；反向不成立：在第 7 个字段（如 argument-hint）出现在 claude.ai 上传/API/package_skill 路径时直接硬报错（'Unexpected key(s) in SKILL.md frontmatter ... Allowed properties are: allowed-tools, compatibility, description, license, metadata, name'），而非忽略；其它客户端实现普遍宽松解析（警告不阻断，见 feature_degradation），但跨端分发最稳做法是 frontmatter 只写 6 字段",
+
+  "agent_support_matrix": "参照 vercel-labs/skills 兼容矩阵（docs/agents.md，2026-10 版），四层能力分层：\n第 1 层 basic（SKILL.md + 渐进披露）：全部 18 个被测 agent 支持——OpenCode、OpenHands、Claude Code、Cline、CodeBuddy、Codex、Command Code、Kiro CLI、Cursor、Antigravity、Roo Code、GitHub Copilot、Amp、OpenClaw、Neovate、Pi、Qoder、Zencoder 全 Yes\n第 2 层 allowed-tools：多数支持（Claude Code、Codex、Cursor、Cline、Gemini CLI、Copilot、Amp 等均 Yes；Kiro CLI、Zencoder 为 No）\n第 3 层 context: fork：仅 Claude Code 支持（其余全 No）\n第 4 层 hooks：仅 Claude Code、Cline、Command Code、Kiro CLI 支持\n广度上，官方 Client Showcase 另收录 46 端（ChatGPT & Codex、Gemini CLI、VS Code、GitHub Copilot、Cursor、Junie、Goose、OpenCode、Databricks、Tabnine、TRAE、Spring AI 等）；结论：basic 层是可移植底线，fork/hooks 属 Claude Code 专属设计依据",
+
+  "install_path_mapping": "官方实现指南（adding-skills-support）推荐双路径扫描：自有序目录 + 跨端约定目录。跨端约定：项目级 .agents/skills/、全局 ~/.agents/skills/——Amp/Replit/Universal、Cline、Codex、Cursor、Gemini CLI、GitHub Copilot、OpenCode、Kilo Code、Droid 等均采用；规范本身不约束 skill 目录位置，只定义目录内部内容，但明确承认 .agents/skills/ 已成为广泛采用的事实约定，且建议部分实现同时扫描 .claude/skills/ 以兼容存量；各端自有序目录举例：Claude Code .claude/skills/ 与 ~/.claude/skills/、Windsurf .windsurf/skills/、Goose .goose/skills/、Copilot 全局 ~/.copilot/skills/、Gemini CLI 全局 ~/.gemini/skills/、OpenCode 全局 ~/.config/opencode/skills/、Codex 全局 ~/.agents/skills/",
+
+  "feature_degradation": "allowed-tools 是规范内唯一的实验性字段，各端支持不一（vercel 矩阵中 Kiro CLI、Zencoder 不支持）；Claude Code 专属能力（when_to_use、model、effort、context:fork、hooks、disable-model-invocation、user-invocable、paths、${CLAUDE_SKILL_DIR}、正文 ! 动态注入与 @ 文件引用）在纯规范端被忽略或按字面文本处理；官方宽松校验建议（实现端 fallback 行为）：name 与目录名不一致或超 64 字符仅告警仍加载；description 缺失/为空则跳过该 skill（披露必需）；YAML 完全不可解析跳过并记日志；对含冒号等'技术性无效'YAML 建议加引号重试以提高跨端兼容；宽容哲学：外观问题不阻断加载，诊断记录后呈现给用户",
+
+  "trigger_mechanism": "规范定义两级触发：模型驱动激活（主流实现不做 harness 侧关键词匹配，靠模型读 catalog 自行判断；两种落地模式——文件读取激活：模型用现有 file-read 工具读 catalog 中列出的 SKILL.md 路径，最简最通用；专用工具激活：注册 activate_skill 工具，可做权限、consent 确认、埋点、防幻觉枚举约束）与用户显式激活（斜杠 /skill-name 或 $mention，由 harness 拦截注入）；过滤规则：被禁用/无权限/设置 disable-model-invocation 的 skill 应从 catalog 整体隐藏而非加载时拦截；无 skill 时完全省略 catalog 不留空块；各端差异：Claude Code 自动+/斜杠、Gemini CLI 需 consent 确认、Cursor 走 Custom Mode；description 是唯一跨端通用触发依据（详见 description_style）",
+
+  "install_methods": "npx skills add <owner/repo>（vercel-labs/skills CLI，交互选择 skill 与目标 agent，装进 80 agent，-g 装全局，--skill 与 -a 可指定）；skills.sh 目录站发现（npx skills find）；git clone 到目标目录；symlink（Claude Code 明确支持 skill 目录为符号链接）；package_skill.py 打包（anthropics/skills）走 claude.ai 网页上传或 Skills API；claude.ai 账号启用后自动同步到终端",
+
+  "update_mechanism": "npx skills check 检查更新、npx skills update 更新，skills-lock.json 记录已装来源、experimental_install 可恢复；claude.ai 账号 skill 云端改动会话内自动同步到终端（v2.1.273+）；手动 git pull 或重装",
+
+  "taxonomy": "规范不规定分类方式；anthropics/skills 官方示例库按用途平铺 19 个 skill 目录（文档处理 docx/pptx/xlsx/pdf、创作 canvas-design/algorithmic-art/theme-factory、开发 mcp-builder/claude-api/webapp-testing、沟通 internal-comms/slack-gif-creator、元技能 skill-creator 等）；社区仓库多按领域或 harness 分目录；对本仓库的启示：领域聚焦的平铺 + 少量子类即可，无需深层级",
+
+  "docs_vs_skills": "边界判据（依据规范与官方最佳实践）：\n【适合做 skill】需要 agent 在恰当时刻自动加载并影响执行的过程性知识——规范定位即'把程序性知识与公司/团队/用户上下文打包成可移植、版本化、按需加载的目录'：领域专长（法务流程、数据分析管线、品牌规范）、可重复工作流（多步任务变一致可审计的流程）、跨产品复用的指令；切分依据是渐进披露三级预算：metadata 约 100 tokens（常驻）→ SKILL.md 正文建议 <5000 tokens 且 <500 行（激活时）→ scripts/references/assets 按需（执行时），超预算内容下放到 references/\n【保持文档形态】一次性参考、以人类阅读为主、无需 agent 主动执行的内容；或作为 skill 的 references/ 供按需读取；obsidian-skills 等 docs-as-skill 轻量案例证明整本文档也可做成 skill，但代价是常驻 metadata + 触发质量依赖 description\n【实操判别】问两个问题：这段内容是否需要在正确时机自动进入 agent 上下文？是否值得为它维护触发描述与评测？两者皆否则留在 docs",
+
+  "readme_index": "规范无 README 要求；skill 目录树的扫描规则是'含 SKILL.md 的子目录才算 skill'，README.md 等非 skill 文件被忽略；发现渠道靠外部目录站（skills.sh）、Client Showcase、awesome 集合，而非仓库内索引",
+
+  "validation": "官方提供 skills-ref 参考库（Python，随 agentskills/agentskills 发布，明确标注'仅供演示、勿用于生产'）：skills-ref validate ./my-skill 校验 SKILL.md frontmatter 与全部命名约定；skills-ref read-properties 输出 skill 属性 JSON；skills-ref to-prompt 生成 <available_skills> catalog XML；实现端应配合宽松校验策略（warn 但加载，见 feature_degradation）；Claude 生态另有 claude plugin validate 可校验裸 skills 目录（见 claude-code-skills 条目）",
+
+  "evals": "官方评测方法论（agentskills.io/evaluating-skills + skill-creator 插件）：\n1. 用例设计：evals/evals.json 存测试用例（prompt + expected_output + 可选 files），2-3 例起步；提示词要多样化——正式/口语/带错别字、点名领域/只描述需求不点名、简短/带路径上下文、单步/多步，必含边界用例\n2. 双版本对照：每用例跑 with_skill 与 without_skill 各一次（干净上下文隔离，支持 subagent 的环境天然隔离），工作区按 iteration-N/eval-名/{with_skill,without_skill}/{outputs,timing.json,grading.json} 组织，benchmark.json 汇总；这即'双版本盲测'的标准做法\n3. 触发率专项（optimizing-descriptions）：约 20 条标注 should_trigger 的查询（8-10 正 + 8-10 负），负例重点做'近误'——共享关键词但实际需要不同能力的请求（如 CSV 分析 skill 的负例'写脚本把 csv 逐行导入 postgres'），逐条实测 skill 是否被调用后迭代 description\n4. Claude 生态另有 claude plugin eval（独立格式，与 skill-creator 的 evals.json 互不读取）",
+
+  "health_check": "标准层面无官方体检工具；各端自带：Claude Code /skill-doctor（v2.1.252+，报告每个 skill 常驻 context 成本与实际使用频率、给出关闭建议）与 /skills 菜单（按 t 排序 token 数）；常驻成本的根本控制靠三级披露设计——catalog 每条 50-100 tokens，几十个 skill 也不至于撑爆基础上下文；skill 内容在上下文压缩时应豁免剪枝（实现指南第 5 步）",
+
+  "versioning": "规范文档本身无版本号，随 agentskills/agentskills 仓库 main 分支演进；许可：代码 Apache-2.0、文档 CC-BY-4.0；skill 自身版本放 metadata.version（规范示例即此用法，需字符串形式）；无 semver 承诺——CONTRIBUTING 明言仍在迭代核心规范，暂不接受大规模架构改动提案；skills-ref 尚未定方向、暂不接受代码贡献",
+
+  "migration_path": "对本仓库（AICodingTips）的改造路径：\n优先级 1——可执行过程性知识先做 skill：ClaudeCode/ 中的操作指南（安装配置、命令用法）与 Prompt Engineering/ 中的角色扮演/开发类 prompt 模板，每项一个目录，SKILL.md 只用 6 规范字段保跨端，长内容拆 references/\n优先级 2——参考型长文（编码规范全文、PDF 手册）保持 docs 形态，或作为对应 skill 的 references/ 按需加载，不强转\n优先级 3——纯导航/索引内容（README 类）留在原地\n通用做法：description 用祈使句写触发场景并自含关键词；为 Claude Code 可加 when_to_use 强化触发，但跨端分发需接受该字段被忽略；中文 description 在中文语境 agent 可触发，但关键词建议中英并列以兼顾多端模型 [不确定：中文 description 在非中文界面 agent 上的触发率缺乏公开数据]",
+
+  "commands_to_skills": "规范本身没有 commands 概念（只有 skill 一种形态，无斜杠命令层）；commands 并入 skills 是 Claude Code 的实现行为（.claude/commands/*.md 与同名 skill 等价生效），规范侧无需关心，详见 claude-code-skills 条目",
+
+  "toolchain": "npx skills init <name> 官方推荐脚手架（生成 SKILL.md 模板）；skills-ref（validate/read-properties/to-prompt 三命令 + Python API）；anthropics/skills 的 skill-creator 插件（创建-评测-迭代闭环，见 evals）与仓库根 template/ 模板目录；其它端脚手架（Cursor /create-skill、Codex external-agent-migration 互转工具）见相关条目",
+
+  "ci_gate": "规范官方库无 CI 方案；实践做法：skills-ref validate 进 CI 校验 frontmatter 合规；Claude 生态用 claude plugin eval 以非零退出码 gate（--threshold 阈值、--trust-plugin、--json 落盘，退出码 0 过/1 失败/2 部分运行），详见 claude-code-skills 条目",
+
+  "uncertain": ["migration_path"]
+}

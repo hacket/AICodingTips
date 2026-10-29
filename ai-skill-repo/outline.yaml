@@ -1,0 +1,108 @@
+topic: 支持多 agent 的个人 AI skill 仓库（Claude Code 为主，兼存 AI 文档）
+created: 2026-10-29
+repo_context: |
+  AICodingTips：中文 AI 编程知识库
+  ClaudeCode/（学习指南）+ Prompt Engineering/（prompt 示例）+ docs/（参考文档）
+hard_requirements:
+  - skill 内容需同时支持 Claude Code、Codex、Gemini CLI、Cursor、Windsurf 等多个 agent
+  - 仓库兼作 AI 相关文档存放处，docs 与 skills 共存
+  - 中文定位，面向中文开发者
+
+items:
+  # ── 格式与标准 ──
+  - name: agentskills-spec
+    title: Agent Skills 开放标准 (agentskills.io)
+    desc: 已从 Anthropic 独立的开放标准；6 规范字段、progressive disclosure 三级预算、多端原生支持
+    group: 格式与标准
+  - name: claude-code-skills
+    title: Claude Code Skills 实现
+    desc: frontmatter 扩展字段（when_to_use/model/effort 等）、commands 并入 skills、同名等价生效
+    group: 格式与标准
+  - name: agents-md
+    title: AGENTS.md 标准
+    desc: Linux Foundation 旗下 Agentic AI Foundation 治理；60k+ 项目采用；嵌套就近优先；与 skills 分工
+    group: 格式与标准
+  - name: agents-skills-dir
+    title: .agents/skills/ 互操作路径约定
+    desc: 10+ 工具通用的项目级/全局 skill 目录，单源多端最省事方案
+    group: 格式与标准
+  - name: cursor-rules-skills
+    title: Cursor Rules 与 /migrate-to-skills
+    desc: rules 四类（Project .mdc/User/Team/AGENTS.md）；官方收敛方向 rules→skills；/create-skill 脚手架
+    group: 格式与标准
+  - name: trigger-mechanisms
+    title: 多端触发机制差异
+    desc: Claude 自动+/斜杠、Gemini consent 确认、Cursor Custom Mode；description 是唯一通用触发依据
+    group: 格式与标准
+  # ── 分发与安装 ──
+  - name: npx-skills
+    title: skills.sh + vercel-labs/skills（npx skills）
+    desc: 事实标准跨工具 skill 包管理器，37k stars，装进 80+ agent，find/add/update/remove 命令族
+    group: 分发与安装
+  - name: plugins-marketplace
+    title: Claude Code Plugins & Marketplace
+    desc: plugin 打包、marketplace.json、skill-creator 官方插件化
+    group: 分发与安装
+  - name: claude-ai-sync
+    title: claude.ai Skills 同步 + Skills API
+    desc: 云端三条通道：网页上传（仅 6 规范字段）、API、package_skill 打包；账号 skill 自动 sync 到终端
+    group: 分发与安装
+  - name: directories
+    title: 第三方目录站与 awesome 集合
+    desc: skills.sh 目录、buildwithclaude、ComposioHQ/awesome-claude-skills（78k）等发现渠道
+    group: 分发与安装
+  # ── 仓库实例 ──
+  - name: anthropics-skills
+    title: anthropics/skills 官方仓库
+    desc: 官方 skill 集合的目录组织、命名约定与 spec 分发
+    group: 仓库实例
+  - name: superpowers
+    title: obra/superpowers
+    desc: 307k stars；同一 skills/ 源 + 15 个 per-harness 目录 + 16 种安装法，多端重型方案
+    group: 仓库实例
+  - name: addyosmani-agent-skills
+    title: addyosmani/agent-skills
+    desc: 111k stars；skills/commands/hooks/agents/evals + 多 harness 目录，个人生产级样板
+    group: 仓库实例
+  - name: obsidian-skills
+    title: kepano/obsidian-skills
+    desc: 50k stars；docs-as-skill 轻量标杆，README 给三端手动路径，仓库零适配
+    group: 仓库实例
+  - name: vercel-agent-skills
+    title: vercel-labs/agent-skills
+    desc: Vercel 官方 skill 库，npx skills add 装进 70+ agent
+    group: 仓库实例
+  - name: vertical-libs
+    title: 垂直领域 skill 库模式
+    desc: 科研（K-Dense 55k）、游戏开发（77 skills）、增长黑客系列；领域聚焦比大而全更易传播
+    group: 仓库实例
+  - name: aas-core
+    title: sickn33/agentic-awesome-skills（AAS Core）
+    desc: 48k stars；catalog 发现 + agent 自选 skill 的控制平面模式
+    group: 仓库实例
+  - name: cn-ecosystem
+    title: 中文 skill 生态现状
+    desc: 中文原创 skill 库基本空白，多为翻译与单点工具；与本仓库中文定位互补
+    group: 仓库实例
+  # ── 工具链 ──
+  - name: compat-matrix
+    title: vercel-labs/skills 兼容矩阵
+    desc: basic 全支持 / allowed-tools 大多数 / context-fork 与 hooks 仅少数；能力分层设计依据
+    group: 工具链
+  - name: codex-migration
+    title: Codex external-agent-migration
+    desc: openai/codex 内置互转工具（skills/MCP/hooks/subagents），厂商单向导入趋势
+    group: 工具链
+  - name: evals-ci
+    title: skill-creator 评测 + claude plugin eval
+    desc: evals.json 闭环、双版本盲测、触发率调优；plugin eval 非零退出码 gate CI
+    group: 工具链
+  - name: doctor-tools
+    title: /skill-doctor + /doctor prompt-audit
+    desc: skill 常驻 context 成本与触发率报告；CLAUDE.md 过程性内容迁入 skills 的建议
+    group: 工具链
+
+execution:
+  batch_size: 4
+  items_per_agent: 2
+  output_dir: ./results

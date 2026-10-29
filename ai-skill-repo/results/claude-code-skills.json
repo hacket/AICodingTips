@@ -1,0 +1,50 @@
+{
+  "name": "Claude Code Skills 实现",
+  "owner": "Anthropic（Claude Code 内置功能；遵循 Agent Skills 开放标准并在其上做私有扩展）",
+  "activity": "Claude Code 高频迭代，当前版本 v2.1.312（2026-10）；skills 相关条目几乎每个 minor 版本都有增强（changelog 中数百条 skill 相关记录）；官方文档 code.claude.com/docs/en/skills 约 12 万字符且持续更新；skills 功能自 2025 年 v2.0.20 引入以来已发展一年",
+  "scale": "frontmatter 支持 20 个字段（6 规范 + 14 扩展）；skill 安装位置 7 层（企业/个人/项目/嵌套/附加目录/插件/claude.ai 同步）；内置 bundled skills 一批（/doctor、/code-review、/batch、/debug、/loop、/claude-api、/verify、/simplify、/run-skill-generator、dataviz、plugin-authoring、artifact-capabilities 等，命令参考中以 Skill 标注）；一条消息可链用至多 6 个 skill",
+
+  "dir_structure": "目录内部遵循开放标准：SKILL.md 必需 + scripts/references/assets 约定目录，支持 symlink（多位置指向同一目标只加载一次）。安装位置层级：Enterprise（managed settings 目录内 .claude/skills/，全组织生效）、Personal（~/.claude/skills/，本机全部项目）、Project（.claude/skills/，提交进仓库团队共享）、Nested（子目录 .claude/skills/，monorepo 中 Claude 接触该目录文件时加载，父目录向上搜索至仓库根）、--add-dir 附加目录（连同其 .claude/commands 与 .claude/agents）、Plugin（插件内 skills/，命名空间 /plugin-name:skill-name）、claude.ai 账号（同步至 ~/.claude/skills/synced/）。保留名：synced（claude.ai 下载专用）、anthropic-skills（同步 skill 全名命名空间）。同名优先级：enterprise > personal > project；skill 胜过 .claude/commands 同名文件；本地 skill 覆盖 bundled/built-in 命令但不覆盖其别名；插件 skill 与本地共存（带前缀）；同步 skill 短名冲突时让位仅以 /anthropic-skills:name 运行",
+
+  "frontmatter_fields": "共 20 个字段（全部可选，仅 description 为推荐项）。字段名一律小写连字符，唯一例外 when_to_use 用下划线；无法识别的字段静默忽略不报错；YAML 解析失败时 skill 仍加载但字段全空；frontmatter 起始 --- 必须是文件首行。\n【6 规范字段】name（/菜单命令名，默认取目录名）、description（推荐；省略则取正文第一个非空行；Claude 依据它决定何时自动应用）、license（接受但不生效）、compatibility（≤500 字符，接受但不生效）、metadata（自由键值映射，工具自读，Claude Code 不动作；非 map 值被丢弃）、allowed-tools（技能激活的当回合免权限确认工具授权，下一回合清除；空格/逗号分隔或 YAML 列表）\n【14 个 Claude Code 扩展字段】when_to_use（附加触发语境：触发短语、示例请求；与 description 合并在 skill 列表截断于 1536 字符）、argument-hint（补全时的参数提示，如 [issue-number]）、arguments（命名位置参数，$name 在正文中替换）、disable-model-invocation（true=禁止 Claude 自动加载，仅 /name 手动触发；同时阻止 subagent 预载与定时任务触发）、user-invocable（false=仅 Claude 可调，从 / 菜单隐藏，适合背景知识类）、disallowed-tools（技能活跃期从工具池移除的工具，如自治循环禁 AskUserQuestion；v2.1.152+）、model（技能活跃期模型覆盖，回合结束恢复；接受 /model 取值或 inherit；配合 context:fork 则设 fork subagent 模型）、effort（覆盖会话 effort 级别：low/medium/high/xhigh/max，v2.1.80+）、context（fork=在独立子代理上下文运行，v2.1.0+）、agent（fork 时指定 subagent 类型）、background（fork 时是否后台运行，默认 true）、hooks（调用时注册、余下会话持续生效的钩子；每源上限 1024 个钩子/16384 matcher 字符；支持 once 选项）、paths（glob 限定：仅当工作文件匹配时才自动激活）、shell（bash 或 powershell，控制正文内联命令解释器）。\n.claude/commands/ 旧命令文件接受除 name 与 paths 外的同一套字段",
+
+  "description_style": "与 when_to_use 合计在 skill 列表中截断于 1536 字符，关键用例必须放最前；描述'做什么+何时用'供 Claude 决策，触发词与示例请求类内容放 when_to_use；正文中角括号会显示为 &lt;/&gt；与开放标准的 description 写法兼容（祈使句、自含关键词、场景显式列出），跨端分发时把 when_to_use 内容并回 description 即可保持等价触发",
+
+  "spec_conformance": "Claude Code 是标准的超集实现：接受全部 20 字段，仅用 6 规范字段的 skill 无需修改即可加载；反向受限——含任何扩展字段的 skill 走 claude.ai 上传、Skills API、package_skill.py 打包时直接硬报错（允许属性仅 allowed-tools/compatibility/description/license/metadata/name 六个）；正文专属能力（! 动态注入、@ 文件引用）在 claude.ai 会话与 API 中不生效；其它 agent（Codex/Cursor 等读 .agents/skills 或 .claude/skills）对扩展字段忽略不报错；结论：跨端分发的 skill frontmatter 只写 6 字段，Claude Code 专属增强按需取舍",
+
+  "agent_support_matrix": "在 vercel-labs/skills 四层兼容矩阵中，Claude Code 是唯一全层支持的 agent：basic（SKILL.md+渐进披露）Yes、allowed-tools Yes、context: fork Yes（矩阵中唯一）、hooks Yes（与 Cline、Command Code、Kiro CLI 并列少数）；对照：Codex/Cursor/Copilot/Gemini CLI 等支持 basic+allowed-tools，不支持 fork 与 hooks；OpenCode/OpenHands 等多数端仅 basic；这决定了跨端 skill 的能力分层设计——基础指令全端可用，fork/hooks 类增强只对 Claude Code 生效",
+
+  "install_path_mapping": "Claude Code：项目 .claude/skills/、全局 ~/.claude/skills/、企业 managed-settings 内 .claude/skills/、插件内 skills/、同步 ~/.claude/skills/synced/；跨端约定：项目 .agents/skills/、全局 ~/.agents/skills/（Codex、Cursor、Cline、Gemini CLI、GitHub Copilot、OpenCode、Amp、Kilo、Droid 等共用）；其它端自有路径：Windsurf .windsurf/skills/、Goose .goose/skills/、Copilot 全局 ~/.copilot/skills/、Gemini CLI 全局 ~/.gemini/skills/；npx skills add 一次装多端（-a 多选），单源多端最省事",
+
+  "feature_degradation": "Claude Code 专属能力在他端的行为：when_to_use/model/effort/argument-hint/arguments/paths/shell/user-invocable/disable-model-invocation 等扩展字段被其它端忽略（宽松解析不报错）；allowed-tools 为规范实验字段，各端支持不一（Kiro CLI、Zencoder 不支持）；context:fork、hooks、${CLAUDE_SKILL_DIR} 变量、正文 ! 动态上下文注入与 @ 文件引用是 Claude Code 专属；同步 skill 在非本机会话中 ! 命令行与 ${CLAUDE_PROJECT_DIR}/${CLAUDE_SESSION_ID} 以字面文本到达模型（v2.1.228+ 规则）；claude.ai 渠道正文注入功能不生效",
+
+  "trigger_mechanism": "双通道：自动触发（Claude 依据 description+when_to_use 判断任务相关性后加载，paths 字段可限定文件范围）与手动触发（/name 斜杠菜单，支持参数补全与一条消息链用至多 6 个 skill）。控制开关三件套：disable-model-invocation: true（仅人工）、user-invocable: false（仅模型）、skillOverrides 设置（off 双藏、user-invocable-only 藏模型、name-only 折叠描述），/skills 菜单内 Space 即可切换可见性。本地同名 skill 覆盖 bundled 命令（不覆盖别名）。跨端通用写法：自动触发完全依赖 description（Gemini CLI 需 consent 确认、Cursor 走 Custom Mode），故触发关键信息应写在 description 内而非 when_to_use",
+
+  "install_methods": "手动创建目录（mkdir + SKILL.md）；npx skills add <repo> -a claude-code；插件市场（/plugin install，skill 随插件命名空间 /plugin:skill）；git clone 或 symlink；claude.ai 账号启用 skill 后自动同步到终端（单向下载：云端→本地，本地改动会被下次同步覆盖，关闭用 syncClaudeAiSkills: false）；skill 目录加 .claude-plugin/plugin.json 可直接被当插件加载（<name>@skills-dir）；/run-skill-generator 与 /verify 会把构建配方自动写为项目 skill",
+
+  "update_mechanism": "插件 autoupdate（FORCE_AUTOUPDATE_PLUGINS 环境变量可强开）；npx skills check/update（skills-lock.json 记录）；claude.ai 同步 skill 会话内热更新（发现云端增改删自动应用，v2.1.273+；CLAUDE_CODE_SYNC_SKILLS=1 让非交互跑也等待下载）；本地 skill 热重载（v2.1.0+ watch .claude/skills，新建顶层目录需 /reload-skills）；无内置版本更新通道，靠 git/包管理器",
+
+  "taxonomy": "官方实现无目录分类层，bundled skills 按功能平铺；内容采用二分法组织：Reference content（知识型：规范、模式、风格指南、领域知识，inline 运行于当前上下文）与 Task content（任务型：部署/提交/代码生成等步骤化指令，常配 disable-model-invocation: true + context: fork 手动直呼）；对本仓库的映射：Prompt Engineering/ 各类别天然对应 task skill，ClaudeCode/ 指南类内容偏 reference skill",
+
+  "docs_vs_skills": "官方二分判据（Types of skill content）：\n【Reference skill】给 Claude 补充应用到当前工作的知识——规范、模式、风格指南、领域知识；inline 运行以便与对话上下文并行使用；可加 user-invocable: false 隐藏 / 菜单（如 legacy-system-context 解释旧系统，Claude 该知道但 /legacy-system-context 不是有意义的用户动作）\n【Task skill】给 Claude 特定动作的分步指令——部署、提交、代码生成；通常希望 /skill-name 直呼而非让 Claude 自行决定，配 disable-model-invocation: true，复杂流程加 context: fork 隔离上下文\n【保持文档/CLAUDE.md 的内容】项目约定与一次性参考；CLAUDE.md 过大时 /doctor prompt-audit 会审计并建议把过程性内容迁入 skills；纯静态人类文档不强行 skill 化\n判别口诀：要'被自动知道'做 reference，要'被精确执行'做 task，两者都不要就留文档",
+
+  "readme_index": "无 README 索引机制；运行时发现靠 / 菜单（name+description+参数提示）与 /skills 列表（可过滤、按 t 排 token 数、Space 切换可见性、标注来源分组如 claude.ai sync）；/context 显示 skills 分组与常驻 token 成本；仓库层面靠 README/目录站（skills.sh）做静态索引",
+
+  "validation": "claude plugin validate：v2.1.233 起可直接校验裸 .claude/skills 目录，报告 frontmatter 解析失败等语法/模式错误；skill-creator 插件（anthropics/skills 官方）引导式创建与改进；/doctor 诊断安装与配置问题；标准侧另有 skills-ref validate；frontmatter 常见坑：起始 --- 不在首行则整文件当正文、YAML 解析失败静默丢字段、description 含未加引号冒号会解析失败",
+
+  "evals": "两套评测体系：\n1. skill-creator 插件（面向会话内单 skill 迭代）：evals/evals.json 用例（prompt+expected_output）→ 干净上下文并行跑 with_skill/without_skill 双版本对照（subagent 天然隔离，即双版本盲测）→ eval-viewer/generate_review.py 生成可视化评审 + 定量指标 → 按反馈重写 skill 再迭代（工作区 iteration-N 组织，timing.json/grading.json/benchmark.json 由过程产出）；description 触发率调优：写约 20 条 should_trigger 标注查询（8-10 正例 + 8-10 近误负例）实测是否触发后改写\n2. claude plugin eval（面向插件/skill 的 CI 化评测）：cases×runs 双臂跑（with 插件 vs 无插件基线），六类 grader——regex/tool_used/tool_order/file_exists 免费走 transcript，llm/baseline 调判官模型（--judge-model 可指定）；报告 with-减-without 的 delta 但不影响退出码；两套工具用例文件互不兼容",
+
+  "health_check": "/skill-doctor（v2.1.252+）：报告每个 skill 常驻 context 成本与实际使用频率，找出该关的 skill；/skills：列表 + 按 t 排 token + 切换可见性；/context：skills 分类 token 可视化；/doctor prompt-audit（v2.1.283+）：审计 CLAUDE.md 指令、建议把过程性内容迁入 skills；claude.ai 同步 skill 可在云端开关或 syncClaudeAiSkills: false 整体停用；成本控制本质仍是渐进披露：常驻只有 description（1536 字符截断）",
+
+  "versioning": "skill 本身无内置版本机制（可自放 metadata.version）；能力随 Claude Code 版本演进，关键节点：v2.0.20 引入 skills（2025-10）、v2.0.43 subagent 可预载 skills、v2.1.0 热重载 + context:fork + agent 字段 + frontmatter hooks、v2.1.69 ${CLAUDE_SKILL_DIR}、v2.1.80 effort 字段、v2.1.152 disallowed-tools、v2.1.228 同步 skill frontmatter 规则、v2.1.252 /skill-doctor、v2.1.273 终端同步 claude.ai skill；插件有自身版本与 autoupdate",
+
+  "migration_path": "commands 迁移零成本：.claude/commands/ 老格式永久有效，不必迁移；官方建议新写一律用 skill（多出资源目录、调用方控制、自动加载三样能力）。升级路径：为命令建同名 skill 目录迁入正文 → 补 description/when_to_use → 按需加 allowed-tools（免确认）与 arguments（参数化）；同名时 skill 优先于命令文件，平滑切换。对本仓库：Prompt Engineering/ 的可执行 prompt 模板适合转 task skill（加 disable-model-invocation: true 保手动直呼），ClaudeCode/ 指南类内容拆 reference skill 供自动加载，长文放 references/ 控制激活预算（SKILL.md 建议 <500 行）",
+
+  "commands_to_skills": "官方文档开篇即声明：'Custom commands have been merged into skills'——.claude/commands/deploy.md 与 .claude/skills/deploy/SKILL.md 都产生 /deploy 且行为一致，同名等价生效。等价关系细节：命令文件支持同一套 frontmatter 但不含 name（命令名来自文件名）与 paths（无目录概念）；子目录命令 frontend/component.md → /frontend:component 的旧规则保留；skill 相对命令的增量能力：支持文件目录（scripts/references）、frontmatter 控制调用方（谁能触发）、Claude 自动按相关性加载；冲突时 skill 胜出；bundled /verify 被项目同名 skill 替换属预期行为",
+
+  "toolchain": "skill-creator 插件（anthropics/skills 官方，创建/评测/description 优化闭环）；/run-skill-generator 与 /verify：自动把'如何跑起本项目'的配方记录为项目 skill；npx skills init 脚手架；claude plugin validate / claude plugin eval CLI；Codex 的 external-agent-migration 可反向导入 Claude skills；migrate 类工具（Cursor /migrate-to-skills 等）见相关条目",
+
+  "ci_gate": "claude plugin eval 以退出码做 CI 门禁：0=全部用例达到 --threshold 阈值且无其它失败；1=有用例低于阈值/用例文件加载失败/未找到用例/运行未能启动/目录未信任且未传 --trust-plugin/选项非法；2=部分运行（--max-cost-usd 成本上限或凭证问题，results.json 仍写出 partial: true）。官方 CI 配方：claude plugin eval . --trust-plugin --json（结果落盘）--threshold 阈值 --max-cost-usd 上限，pin 两个模型保证分数跨次可比；with-减-without delta 只报告不改变退出码",
+
+  "uncertain": []
+}

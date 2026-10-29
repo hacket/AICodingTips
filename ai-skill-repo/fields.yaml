@@ -1,0 +1,100 @@
+# 字段定义
+# detail_level 分层：极简（一行结论）→ 简要（要点列表）→ 详细（完整论证 + 示例）
+
+fields:
+  基本信息:
+    - name: name
+      description: 对象名称（规范/仓库/工具）
+      detail_level: 极简
+    - name: owner
+      description: 维护方/作者
+      detail_level: 极简
+    - name: activity
+      description: 活跃度：最近更新时间、stars、社区规模
+      detail_level: 简要
+    - name: scale
+      description: 规模：skill 数量、目录规模
+      detail_level: 极简
+
+  格式规范:
+    - name: dir_structure
+      description: 目录结构约定（SKILL.md/scripts/references/assets）
+      detail_level: 简要
+    - name: frontmatter_fields
+      description: frontmatter 字段清单：spec 6 规范字段 vs Claude Code 扩展字段（when_to_use/model/effort/hooks 等）
+      detail_level: 详细
+    - name: description_style
+      description: description 写法约束（token 预算、触发关键词自含、多端通用写法）
+      detail_level: 简要
+    - name: spec_conformance
+      description: 规范符合度：仅用 6 规范字段可分发到哪些端，扩展字段在哪些端被忽略或报错
+      detail_level: 简要
+
+  兼容性:
+    - name: agent_support_matrix
+      description: agent 支持矩阵，四层能力（basic/allowed-tools/context-fork/hooks），参照 vercel-labs 兼容清单
+      detail_level: 详细
+    - name: install_path_mapping
+      description: 各 agent 项目级/全局 skill 目录对照（.claude/skills、.agents/skills、.windsurf/skills、~/.codex/skills 等）
+      detail_level: 简要
+    - name: feature_degradation
+      description: Claude Code 专属能力（when_to_use/hooks/model/effort/${CLAUDE_SKILL_DIR}）在其他端的忽略或 fallback 行为
+      detail_level: 简要
+    - name: trigger_mechanism
+      description: 各端触发机制（自动/斜杠命令/consent 确认/Custom Mode）与 description 通用触发写法
+      detail_level: 简要
+
+  分发与安装:
+    - name: install_methods
+      description: 安装方式：npx skills / plugin marketplace / git clone / symlink / claude.ai 云端同步
+      detail_level: 简要
+    - name: update_mechanism
+      description: 更新机制（skills-lock.json、marketplace 更新、手动同步）
+      detail_level: 极简
+
+  内容组织:
+    - name: taxonomy
+      description: 目录分类方式（按领域/按场景/按工具）
+      detail_level: 简要
+    - name: docs_vs_skills
+      description: docs 与 skills 的边界：哪些内容适合做 skill，哪些保持文档形态
+      detail_level: 详细
+    - name: readme_index
+      description: README 索引与导航方式
+      detail_level: 极简
+
+  质量与维护:
+    - name: validation
+      description: 校验工具与流程（skill-creator validate、package_skill）
+      detail_level: 简要
+    - name: evals
+      description: 评测方式（evals.json、claude plugin eval、description 触发率测试、双版本盲测）
+      detail_level: 详细
+    - name: health_check
+      description: 体检工具（/skill-doctor、/doctor prompt-audit）与常驻 context 成本监控
+      detail_level: 简要
+    - name: versioning
+      description: 版本策略与变更管理
+      detail_level: 极简
+
+  迁移方案:
+    - name: migration_path
+      description: 现有 ClaudeCode/ 与 Prompt Engineering/ 内容改造为 skill 的路径与优先级
+      detail_level: 详细
+    - name: commands_to_skills
+      description: commands 并入 skills 的等价关系与迁移做法
+      detail_level: 简要
+
+  自动化:
+    - name: toolchain
+      description: skill 生成与脚手架（skill-creator、/create-skill、/migrate-to-skills、Codex external-agent-migration）
+      detail_level: 简要
+    - name: ci_gate
+      description: CI 校验与门禁（claude plugin eval 非零退出码 gate）
+      detail_level: 简要
+
+uncertain:
+  - field: standards_governance
+    reason: Agent Skills 标准治理归属细节（初调结果截断，deep 阶段补充）
+  - field: sources_full_list
+    reason: 第二轮调研信息来源完整 URL 清单缺失（agent API 报错），deep 阶段逐项重查补全

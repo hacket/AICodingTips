@@ -1,0 +1,40 @@
+{
+  "name": "kepano/obsidian-skills：Obsidian 官方格式的 Agent Skills 集合（docs-as-skill 轻量标杆，6 个 skill、26 个文件、约 44KB，仓库零厂商适配）",
+  "owner": "Steph Ango（GitHub: kepano，Obsidian CEO）个人创建维护，kepano 本人 32 次提交占绝对主导，另有 10+ 社区贡献者各 1-2 次提交（如缩短 defuddle description、补充 Bases embed 示例等小 PR），MIT 协议",
+  "activity": "50,381 stars / 3,559 forks / 74 个 open issues / 242 watchers（2026-10-29 gh api 数据）；创建于 2026-01-02，约 8 个月获得 5 万 star；提交节奏稀疏（月度级）：2026-06-08、2026-09-09、2026-09-10（新增 knap skill）、2026-09-15（最后 push，合并 README/description 精简 PR），之后一个多月无 push——内容稳定期而非活跃开发期",
+  "scale": "极轻量：全仓 26 个文件、约 44KB、无代码依赖（GitHub language 为 null）；6 个 skill——obsidian-markdown（677 词）、obsidian-bases（1776 词）、json-canvas（1229 词）、obsidian-cli（442 词）、defuddle（135 词）、knap（603 词），每个 skill 仅 1 个 SKILL.md，其中 4 个带单个 references/ 文档；无 scripts/、agents/、commands/、hooks/、evals/、CI",
+  "dir_structure": "标准规范最小集：skills/<skill-name>/SKILL.md（必需、唯一入口）+ 可选 skills/<skill-name>/references/（obsidian-markdown 带 CALLOUTS.md/EMBEDS.md/PROPERTIES.md，json-canvas 带 EXAMPLES.md，obsidian-bases 带 FUNCTIONS_REFERENCE.md）；无 scripts/ 与 assets/；仓库根仅 README.md、LICENSE、.claude-plugin/plugin.json、.claude-plugin/marketplace.json 四项",
+  "frontmatter_fields": "全部 6 个 skill 的 SKILL.md frontmatter 只用规范 6 字段中的 name + description 两个必填字段，未用 license/compatibility/metadata/allowed-tools 中任何一个；零 Claude Code 扩展字段（无 when_to_use、disable-model-invocation、model、effort、hooks、context: fork）；唯一的额外元数据在 .claude-plugin/plugin.json（name: obsidian、version: 1.0.1、description、author、keywords）与 marketplace.json（插件市场清单），即厂商差异全部收敛到仓库级清单文件而非 skill 级 frontmatter——这是该仓库'零适配'的核心手法：skill 文件本身 100% 规范纯净",
+  "description_style": "两种写法：1) 主力格式类 skill 用'一句话第三人称做什么 + Use when 文件扩展名/用户关键词'，如 obsidian-markdown：'Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties... Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes'——触发词直接罗列文件扩展名（.md/.base/.canvas）与专有名词（wikilinks、Bases、table views、mind maps）；2) 工具类 skill 更短，defuddle 仅一句 'Extract clean Markdown from HTML pages with Defuddle CLI.' 无 Use when；description 控制在一到三句，无 token 预算工具但实践上全部 <500 字符（规范上限 1024）",
+  "spec_conformance": "严格遵循 agentskills.io 规范（README 明示 'These skills follow the Agent Skills specification so they can be used by any skills-compatible agent'）；因 frontmatter 只有 name+description 两个规范必填字段、零扩展键，可无损分发到全部 Agent Skills 兼容端（README 点名 Claude Code、Codex、OpenCode）及 claude.ai 网页上传/API 路径——不存在任何'某端忽略某字段'或'打包报 unexpected key'的风险面；该仓库是'spec 最小公倍数即可三端通用'的实证",
+  "agent_support_matrix": "只消费四层能力矩阵的 basic 层（SKILL.md 目录扫描 + description 路由）：allowed-tools、context: fork、hooks 三层高级能力一概未用，故在所有端行为一致、无降级项；README 官方给出三端路径：Claude Code（插件市场）、Codex（~/.codex/skills）、OpenCode（~/.opencode/skills 自动发现），并声明任何 spec-compatible agent 均可加载；未提供 Cursor/Windsurf 等端的本仓库适配，但依赖 npx skills 或各端对规范目录的扫描即可覆盖",
+  "install_path_mapping": "README 手动安装三端对照（本仓库'零适配'的另一半——不做适配目录，由用户放入各端约定位置）：Claude Code→把仓库内容放进 Obsidian vault 根的 /.claude/ 文件夹（即 .claude/skills/ 路径约定）；Codex→把 skills/ 目录拷入 ~/.codex/skills；OpenCode→整仓克隆到 ~/.opencode/skills/obsidian-skills，README 特别警告'不要只拷内层 skills/ 文件夹'，需保持 ~/.opencode/skills/obsidian-skills/skills/<skill-name>/SKILL.md 结构，OpenCode 自动扫描其下所有 SKILL.md、无需改 opencode.json、重启即生效",
+  "feature_degradation": "无降级问题——仓库零 Claude Code 专属能力：不用 hooks、不用 model/effort 路由、不用 when_to_use、不用 ${CLAUDE_SKILL_DIR}、scripts 目录都不存在；所有端加载到的内容与 Claude Code 完全相同，这是'只用规范子集'换来的免费可移植性，代价是放弃 Claude 端的自动调优手段（触发增强、上下文隔离、工具预批准均不可用）",
+  "trigger_mechanism": "纯 description 自动触发：各端原生路由按 description 里的文件扩展名（.md/.base/.canvas）与专有名词（wikilinks、callouts、Bases、Canvas、JSON Canvas）匹配；无斜杠命令封装、无 SessionStart hook 注入、无手动 consent 流程——用户在 Claude Code 里说'帮我建一个 canvas'或 Codex 里贴 .base 文件即触发对应 skill；多端触发写法即'description 内嵌扩展名+专有名词'这一种通用手法",
+  "install_methods": "三条路径：1) Claude Code 插件市场（官方推荐顺序第一）：/plugin marketplace add kepano/obsidian-skills 然后 /plugin install obsidian@obsidian-skills；2) npx skills add git@github.com:kepano/obsidian-skills.git（README 同时给 https URL 备选），可分发到 skills CLI 支持的各 agent；3) 三端手动拷贝/克隆（路径见 install_path_mapping 字段）；无 claude.ai 云端专属发布说明",
+  "update_mechanism": "无锁文件与自动更新：marketplace 途径随 Claude Code 插件更新走；手动途径靠用户重新 git pull 或重新拷贝；版本号 1.0.1 静态写在 plugin.json 与 marketplace.json 两处（需手工同步，无脚本保障一致）",
+  "taxonomy": "按 Obsidian 开放格式与官方配套工具平铺分类、无分组层级：三个文件格式 skill（obsidian-markdown/.md、obsidian-bases/.base、json-canvas/.canvas）+ 三个工具 skill（obsidian-cli/官方 CLI、defuddle/网页转 Markdown、knap/模板批量渲染）；命名全部 obsidian-*/工具名前缀式，README 一张表索引",
+  "docs_vs_skills": "该仓库是'docs-as-skill'范式的标杆：Obsidian 官方帮助文档（help.obsidian.md）是源，skill 是蒸馏后的机器可检索版。边界的实际处理：1) agent 需要按需加载的格式语法规则→SKILL.md 正文（obsidian-markdown 只写 Obsidian 对 CommonMark/GFM 的扩展部分，开头明示'standard Markdown is assumed knowledge'——通用知识不重复进 skill，直接砍掉一半体积）；2) 长尾查阅型内容（全部 callout 类型、embed 语法全集、properties 类型表、canvas 示例、Bases 函数表）→references/ 按需加载，主文件保持 442-1776 词；3) 人类向导（为什么用 Obsidian、概念介绍）→完全不进仓库，留在官方 help 站；判据可总结为：有触发词（扩展名/专有名词）且 agent 执行时需要精确语法的知识才做 skill，其余保持文档形态",
+  "readme_index": "极简 README（约 40 行）：三段安装（marketplace 命令块/npx 命令块/三端手动折叠标题）+ 一张 6 行 skill 表（名称链接+一句话描述）；无 badge 墙、无目录树、无贡献指南——与其 44KB 规模匹配的索引颗粒度",
+  "validation": "无：仓库不含任何校验脚本、CI、lint 或格式检查工具，skill 格式正确性靠人工保证",
+  "evals": "无：无 evals/ 目录、无触发率测试、无 claude plugin eval、无双版本对比——触发质量靠真实使用反馈（issue 里有社区对 description 触发不准的精简 PR，即以人工反馈替代自动评测）",
+  "health_check": "无专用体检工具；因总量极小（6 skill、全部短文档），常驻 context 成本天然可忽略（目录层约 300-600 tokens），无需 /skill-doctor 类监控",
+  "versioning": "极简静态版本：plugin.json 与 marketplace.json 双双标 1.0.1；无 git tag、无 GitHub release、无 CHANGELOG；从 1.0.1 推断有过一次 patch 级修正但无公开记录可考[不确定：1.0.0→1.0.1 的变更内容未见记录]",
+  "migration_path": "对本知识库（中文 AI 编程知识库、文档型内容为主）的迁移启示——obsidian-skills 证明文档库改 skill 不需要工程化：1) 优先挑'有明确触发词'的内容：docs/Android/ 编码规范（触发词 Kotlin/Gradle/Compose/AGP/AndroidManifest）、ClaudeCode/ 命令速查（触发词即命令名）最像 obsidian-markdown 的位置；2) 每主题一个 SKILL.md 控制在 700-1800 词，长尾（如完整命令表、checklist）拆 references/；3) frontmatter 只写 name+description 即可三端分发，起步阶段完全不需要 .claude-plugin 清单与多端适配目录；4) description 按'做什么+Use when 用户会说XX'写，中文知识库同样适用；5) 触发词没想清楚的内容（如 Prompt Engineering/ 的通用写作类）先保持文档形态；6) 先 6 个以内小集跑通，验证触发率后再扩——与 addyosmani 的重工程路线相对，这是低成本起步路线",
+  "commands_to_skills": "无 commands 概念：全部能力以 skill 单一形态提供，无斜杠命令包装层——反衬 commands 并非 skill 仓库的必需品，简单目录里 SKILL.md 就是唯一入口",
+  "toolchain": "零工具链：纯手写 Markdown，无 skill-creator、无脚手架、无生成脚本——个人维护小集合的可行下限",
+  "ci_gate": "无：仓库无 .github/workflows，无任何 CI 门禁",
+  "standards_governance": "仓库是 Agent Skills 开放规范（agentskills.io/specification，2025-12 由 Anthropic 发布、2026-10-22 捐入 Linux Foundation 旗下 AAIF）的纯消费方与示范实现：README 直接引用规范链接作为兼容性承诺，不参与规范治理；其价值在于用最小实现证明了规范'6 字段子集'的跨端可用性",
+  "sources_full_list": [
+    "https://github.com/kepano/obsidian-skills （仓库主页：50381 stars/3559 forks/74 issues/242 watchers，2026-10-29 gh api 实测）",
+    "https://raw.githubusercontent.com/kepano/obsidian-skills/main/README.md （安装三路径：marketplace/npx/三端手动路径与 OpenCode 勿只拷内层 skills/ 的警告、6 skill 索引表）",
+    "https://raw.githubusercontent.com/kepano/obsidian-skills/main/.claude-plugin/marketplace.json 与 .claude-plugin/plugin.json （Claude Code 插件清单，version 1.0.1）",
+    "https://raw.githubusercontent.com/kepano/obsidian-skills/main/skills/obsidian-markdown/SKILL.md 等 6 个 SKILL.md （frontmatter 仅 name+description；正文 135-1776 词；references 拆分实践）",
+    "https://api.github.com/repos/kepano/obsidian-skills/git/trees/main?recursive=1 （全仓 26 文件清单：6 SKILL.md+5 references+2 清单+README+LICENSE）",
+    "https://github.com/kepano/obsidian-skills/contributors 与 /commits （gh api：kepano 32 次提交主导；最后 push 2026-09-15，提交节奏月度级）",
+    "https://agentskills.io/specification （README 引用的规范依据，命名与 description 约束来源）"
+  ],
+  "uncertain": [
+    "versioning"
+  ]
+}

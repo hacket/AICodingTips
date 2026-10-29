@@ -1,0 +1,50 @@
+{
+  "name": "anthropics/skills（Anthropic 官方 Agent Skills 示例库）",
+  "owner": "Anthropic 官方维护（marketplace.json 登记 owner 为 Keith Lazuka <klazuka@anthropic.com>；主要贡献者 rlancemartin、klazuka、cj-ant 等均为 Anthropic 员工）",
+  "activity": "184,683 stars、21,841 forks、1,445 个 open issues（2026-10-29 GitHub API 查询）；建仓 2025-09-22，最近提交 2026-10-28（Update mcp-builder skill: teach v2 of the MCP TypeScript SDK, #2087），保持每周级更新节奏；README 挂 skills.sh 徽章，是 skills.sh 目录站的头部条目；issue 区大量社区提问但贡献集中度高（top 贡献者 17 commits）",
+  "scale": "19 个 skill 目录 + spec/（1 个规范指针文件）+ template/（1 个模板文件）+ .claude-plugin/marketplace.json；全仓 446 个文件，skills/ 占 440 个；最大的 skill 是 claude-api（96 文件，覆盖 8 种语言 SDK 参考）与 docx（61 文件，内嵌完整 OOXML XSD schema）",
+
+  "dir_structure": "每个 skill 一个自包含目录，SKILL.md 必需；可选子目录：scripts/（可执行 Python，如 docx 的 office 校验器与模板）、references/（按需加载参考文档，如 skill-creator/references/schemas.md）、assets/（eval_review.html 等），另允许自定义子目录（claude-api 按 SDK 语言分 csharp/curl/go/java/php/python/ruby/typescript/shared 九个目录）；部分 skill 附 LICENSE.txt；仓库根另有 spec/agent-skills-spec.md（现仅一行指针，指向 agentskills.io/specification，规范本体已迁出）与 template/SKILL.md（极简模板：name+description 两字段+一行正文）",
+
+  "frontmatter_fields": "实测全部 19 个 SKILL.md，只用 3 个字段：\n1. name（19/19）：与目录名一致，小写连字符\n2. description（19/19）：唯一触发依据，普遍很长（接近 1024 字符上限）\n3. license（16/19）：两种写法——开源 skill 写 'Complete terms in LICENSE.txt'，docx/pptx/pdf/xlsx 四个文档 skill 写 'Proprietary. LICENSE.txt has complete terms'（source-available）；skill-creator、doc-coauthoring、mcp-builder 等 3 个无 license 字段\n【关键结论】零扩展字段：没有 when_to_use、model、effort、allowed-tools、compatibility、metadata 任何一个——官方库是 agentskills 6 规范字段子集（仅用必填 2 项 + license）的示范实现；template/SKILL.md 也只有 name+description",
+
+  "description_style": "官方写法范本：祈使句开头明确使用时机（'Use this skill whenever the user wants to…'）；显式列举触发关键词（docx：\"Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx'…\"）；显式列举反例边界（docx：\"Do NOT use for PDFs, spreadsheets, Google Docs…\"；claude-api 用大写 TRIGGER/SKIP 块）；描述用户意图而非内部实现；普遍用满几百字符逼近 1024 上限，靠关键词自含保证跨端触发不依赖仓库名或上下文",
+
+  "spec_conformance": "只用 6 规范字段的子集（name/description/license），零 Claude Code 扩展字段——因此所有 skill 可原样分发：Claude Code plugin 安装、claude.ai 网页上传（付费计划已内置全部）、Anthropic Skills API、package_skill.py 打包（skill-creator 自带）、以及 agentskills showcase 的 46 个客户端与 npx skills 覆盖的 80 个 agent；不存在扩展字段被忽略或报错的问题；唯一非规范约束是 docx/pptx/pdf/xlsx 的 Proprietary license（法律层面而非技术层面）",
+
+  "agent_support_matrix": "仓库以 Claude 生态为第一目标（三层：Claude Code plugin、claude.ai 内置、Skills API）；因 frontmatter 全合规，skill 内容层任何支持 agentskills 规范的端都能加载；实际能力分层取决于端的工具面：多数 skill 的 scripts/ 是 Python（依赖 python-docx、openpyxl、openpyxl-stubs 等），在无 Bash/Python 执行能力的纯对话端（如 claude.ai 无 code execution 场景）降级为纯指令；skill-creator 的评测脚本直接调 claude 命令行，属 Claude Code 专属工作流",
+
+  "install_path_mapping": "官方分发自带路径，不依赖各端 skills 目录约定：1) Claude Code——/plugin marketplace add anthropics/skills 后经 marketplace.json 安装，落到 Claude Code 的 plugin 目录（非手放 .claude/skills）；2) claude.ai——付费计划云端内置，账号级自动同步终端；3) Skills API——服务端 /skills 接口；4) 第三方 npx skills add anthropics/skills 可装入 .agents/skills、.claude/skills 等各端约定目录；仓库本身不含任何 per-harness 目录",
+
+  "feature_degradation": "官方库不使用任何 Claude Code 专属能力（when_to_use/hooks/model/effort 等），无需 fallback 设计；唯一的端差异在脚本执行：skill 正文引用的 Python 脚本在 Claude Code/CLI agent 端正常执行，在纯对话端被当作参考代码；THIRD_PARTY_NOTICES.md 处理第三方依赖声明",
+
+  "trigger_mechanism": "Claude Code：plugin 安装后自然语言提及即触发（README 示例：\"Use the PDF skill to extract the form fields from path/to/some-file.pdf\"），亦可斜杠调用；claude.ai：自动触发（模型读 skill catalog）；API：/skills endpoint 定义可用集合；跨端通用触发完全靠 description 关键词自含——这是官方把 description 写长写满的直接原因",
+
+  "install_methods": "1) Claude Code plugin marketplace：/plugin marketplace add anthropics/skills，再 /plugin install document-skills@anthropic-agent-skills 或 example-skills@anthropic-agent-skills（marketplace.json 定义 5 个 plugin 分组：document-skills 4 个、example-skills 12 个、claude-api、academy-guide、discernment-nudge，合计覆盖全部 19 skill）；2) claude.ai 付费计划全部内置 + 支持上传自定义 skill；3) Claude API（Skills API Quickstart，docs.claude.com/en/api/skills-guide）；4) 第三方 skills.sh 目录站 / npx skills add anthropics/skills；5) git clone 手动复制",
+
+  "update_mechanism": "无 lock 文件：Claude Code 走 plugin marketplace 更新；claude.ai 云端自动；API 随服务端；git clone 用户手动 git pull",
+
+  "taxonomy": "skills/ 顶层平铺 19 个目录、零子分类；分类逻辑不在目录层而在 marketplace.json 的 plugins[].skills 数组——document-skills（docx/pdf/pptx/xlsx 文档处理）、example-skills（12 个创作/开发/沟通示例）、claude-api（API 参考）、academy-guide（学习推荐）、discernment-nudge（行为微调）；这是'目录平铺 + 分发层分组'的官方示范",
+
+  "docs_vs_skills": "边界示范极清晰：1) 过程性可执行知识做 skill——创建文档、构建 MCP server、做设计、写内部通讯等可重复工作流；2) 纯参考内容不独立成文，而是收进 skill 的 references/ 或语言子目录——claude-api 是'整本文档做成 skill'的范例：SKILL.md 只做薄路由（按任务与语言分发到 csharp/go/python/…/shared 96 个参考文件），既保留文档完整性又获得自动触发；3) 仓库级元信息（spec、模板、第三方声明）保持文档形态在根目录；对本仓库的启示：长参考文档（编码规范、API 手册）不必硬拆，可整体作为 skill 的 references 层，SKILL.md 承担路由与触发",
+
+  "readme_index": "README.md 精简导航：Skills 概念一段 + About This Repository + Skill Sets 三链接（./skills、./spec、./template）+ 三端使用方法 + 创建基础 skill 教程 + Partner Skills；无逐 skill 索引表，浏览靠 GitHub 目录与 skills.sh 站点",
+
+  "validation": "仓库自身无独立校验目录、无 CI；校验能力内嵌在 skill-creator skill：scripts/quick_validate.py（快速校验 SKILL.md 合规）、package_skill.py（打包上传 claude.ai/API，打包即校验）；规范侧另有 skills-ref validate（agentskills/agentskills 仓库）；Claude Code 侧可用 claude plugin validate 校验裸 skills 目录",
+
+  "evals": "skill-creator 是官方评测方法论的参考实现，内嵌完整工具链：1) 用例设计——evals/evals.json 存测试 prompt + expected_output；2) 双版本对照——每用例跑 with_skill/without_skill 各一次（干净上下文隔离），工作区按 iteration-N/{with_skill,without_skill}/ 组织，benchmark.json 汇总；3) run_eval.py 跑批 + aggregate_benchmark.py 做方差分析（多次运行统计稳定性）；4) improve_description.py 专项优化触发率（对应规范约 20 条正负例触发测试）；5) eval-viewer/generate_review.py + viewer.html 生成 HTML 结果审阅页；另有 analyzer/comparator/grader 三个子 agent 辅助定性评估；SKILL.md 正文明确描述'创建-评测-迭代-扩大测试集'循环",
+
+  "health_check": "仓库级无体检工具；依赖各端自带：Claude Code /skill-doctor（报告每 skill 常驻 context 成本与使用频率）与 /skills 菜单；本仓库 19 个 skill 的 description 都较长（数百字符），常驻 catalog 成本靠数量少（19 个）抵消",
+
+  "versioning": "无 git tag、无 release、skill 级无版本字段；marketplace.json 的 metadata.version 固定 1.0.0 从未变过；随 main 分支持续演进（成果型仓库而非发版型仓库）；许可混合：多数 skill Apache-2.0，docx/pptx/pdf/xlsx 为 source-available（LICENSE.txt 完整条款 + THIRD_PARTY_NOTICES.md）",
+
+  "migration_path": "对本仓库（AICodingTips）的直接启示：1) 结构上照抄'平铺 + 分组分发'——ClaudeCode/ 与 Prompt Engineering/ 的可执行内容转为 skill 后平铺一层目录即可，分组（如 Android 类、Prompt 类）放在 marketplace.json 的 plugins[].skills 数组，不为分类建子目录（也符合本项目'每目录 ≤8 文件'原则的替代思路：skill 数量增长靠 marketplace 分组消化）；2) 长文档不必硬转——docs/Android 编码规范等可仿 claude-api：SKILL.md 写薄路由（何时用、用哪部分）+ 规范全文放 references/ 按需读；3) description 照官方模板写：祈使句开头 + 触发关键词列表 + 反例边界（'不适用于 X'），中文内容建议关键词中英并列；4) license 字段对本仓库可省略（个人知识库）；5) 优先级：先转高频工作流类（编码规范查询、命令速查、开发类 prompt），README 导航类内容保持文档形态",
+
+  "commands_to_skills": "本仓库无 commands 目录、无命令层——官方示范是纯 skill 形态分发；Claude Code 的 commands 并入 skills 等价关系详见 claude-code-skills 条目；可借鉴的一点：marketplace.json 的 plugin 分组是'逻辑菜单'，同一 skill 可被多个 plugin 组引用（source: './' + skills 相对路径），比目录软链接干净",
+
+  "toolchain": "官方脚手架即 skill-creator skill 本身（创建-评测-迭代-打包闭环，含 analyzer/comparator/grader 子 agent 与全套 Python 脚本）；template/SKILL.md 提供两字段极简模板；第三方可用 npx skills init（vercel CLI）；本仓库另有 academy-guide（推荐 Claude Academy 课程）体现 skill 亦可做轻量知识路由",
+
+  "ci_gate": "无 CI workflow（仓库无 .github 目录）、无门禁脚本；质量保障完全依赖 skill-creator 的人工评测流程与 Anthropic 内部审查；对借鉴者的含义：示例库可不设 CI，但自用知识库若要防退化，可将 skills-ref validate 或 claude plugin validate 挂进 CI（见 agentskills-spec 条目 ci_gate）",
+
+  "uncertain": []
+}
