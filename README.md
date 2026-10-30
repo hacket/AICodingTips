@@ -5,17 +5,36 @@
 两部分内容：
 
 - **文档知识库**：Claude Code 中文学习指南、Prompt 示例集、参考文档——给人读
-- **Agent Skills**（建设中）：把可触发、程序性、版本敏感的内容做成标准 skill——给 code agent 用
+- **Agent Skills**：标准格式 skill，给 code agent 用——一条命令装进 80+ agent
 
-## 🤖 Agent Skills（建设中）
+## 🤖 Agent Skills
 
-仓库正在改造为多 agent skill 仓库，首个目标是将 Android 编码规范转为 skill。
+| Skill | 说明 |
+|---|---|
+| [android-coding-standards](skills/android-coding-standards/SKILL.md) | 阿里巴巴 Android 编码规范：命名、MVVM、AndroidX 注解、协程线程、测试、Review 清单 |
 
-- 格式：[Agent Skills 开放标准](https://agentskills.io)（仅 6 个规范字段，全端零降级）
-- 建成后一条命令安装：`npx skills add hacket/AICodingTips`，支持 Claude Code、Codex、Cursor、Gemini CLI 等 80+ agent
+- 格式：[Agent Skills 开放标准](https://agentskills.io)（仅规范字段，全端零降级）
 - 改造方案与调研：`ai-skill-repo/PLAN.md`
 
-> skills/ 目录与安装命令在首个 skill 完成三端验证后正式开放。
+### 安装
+
+**方式一：skills CLI（推荐，80+ agent 通用）**
+
+```bash
+npx skills add hacket/AICodingTips
+```
+
+**方式二：手动 symlink（以 android-coding-standards 为例）**
+
+```bash
+# Claude Code（项目级）
+ln -s ../../skills/android-coding-standards .claude/skills/android-coding-standards
+# Codex / Gemini CLI / Cursor 等互操作路径
+ln -s <本仓库路径>/skills/android-coding-standards ~/.agents/skills/android-coding-standards
+ln -s <本仓库路径>/skills/android-coding-standards ~/.codex/skills/android-coding-standards
+```
+
+已实测：Claude Code 自动触发与 `/` 手动调用。Codex/Gemini CLI 走 `~/.agents/skills/` 同一格式。
 
 ## 📚 文档导航
 

@@ -7,7 +7,7 @@
 中文 AI 编程知识库 + 多 agent 个人 skill 仓库：
 
 - 文档目录供人阅读：`ClaudeCode/`（学习指南）、`Prompt Engineering/`（Prompt 示例）、`docs/`（参考文档）
-- `skills/`（建设中）：Agent Skills 开放标准格式的可触发能力，方案见 `ai-skill-repo/PLAN.md`
+- `skills/`：Agent Skills 开放标准格式的可触发能力（首个：android-coding-standards），方案见 `ai-skill-repo/PLAN.md`
 
 ## 语言和术语
 
@@ -27,7 +27,7 @@
 - 每个目录下文件数量 ≤ 8，超过需创建子目录分类
 - 新内容优先放入既有分类目录，不新建平行目录
 
-## Skill 约定（skills/ 建成后生效）
+## Skill 约定
 
 - `SKILL.md` frontmatter 只用规范 6 字段：name、description、license、compatibility、metadata、allowed-tools
 - Claude Code 专属扩展字段一律下沉 `metadata`，不顶层裸写（云端通道会硬报错）
