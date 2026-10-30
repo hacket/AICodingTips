@@ -8,8 +8,8 @@
 AICodingTips/
 ├── skills/          # 唯一 skill 源（spec 兼容，每 skill 一个目录）
 ├── docs/            # AI 文档存放处（知识库属性保留）
-├── AGENTS.md        # 仓库级常驻说明（跨端通用）
-├── CLAUDE.md        # 瘦身 <200 行，过程性内容迁 skills
+├── AGENTS.md        # 通用规则唯一真源（跨端）；CLAUDE.md 经 @AGENTS.md 导入
+├── CLAUDE.md        # @AGENTS.md 导入 + Claude 专属补充，瘦身 <200 行
 └── README.md        # 索引 + 两种安装法
 ```
 

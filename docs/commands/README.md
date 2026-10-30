@@ -1,10 +1,3 @@
----
-title: Claude Code 自定义命令总览
-description: 项目中所有自定义命令的完整索引
-tags: [commands, overview, index]
-created: 2025-11-04
----
-
 # Claude Code 自定义命令总览
 
 本文档提供了项目中所有自定义 Slash Commands 的完整索引和快速参考。
@@ -388,8 +381,6 @@ brainstorm, select-tool, task, workflow
 
 - [SuperClaude Commands 完整指南](sc-commands.md)
 - [GitHub Commands 使用指南](gh-commands.md)
-- [Slash Commands 完整指南](../Level-3-Extension-Systems/Slash-Commands-Guide.md)
-- [MCP Server 集成](../Level-3-Extension-Systems/MCP-Integration.md)
 
 ---
 

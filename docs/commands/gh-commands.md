@@ -1,10 +1,3 @@
----
-title: GitHub (gh) Commands 使用指南
-description: GitHub CLI 集成命令的完整使用文档
-tags: [commands, gh, github, git, workflow]
-created: 2025-11-04
----
-
 # GitHub (gh) Commands 使用指南
 
 GitHub Commands 是一组集成 GitHub CLI 的专业命令,用于简化 GitHub 工作流,包括 PR 审查、Issue 修复和智能 commit。所有命令都采用 `/gh:` 前缀。
@@ -518,7 +511,6 @@ gh issue close <issue-number>
 
 - [GitHub CLI 官方文档](https://cli.github.com/manual/)
 - [Conventional Commits 规范](https://www.conventionalcommits.org/)
-- [Slash Commands 完整指南](Level-3-Extension-Systems/Slash-Commands-Guide.md)
 
 ---
 

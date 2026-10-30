@@ -1,10 +1,3 @@
----
-title: SuperClaude (sc) Commands 完整指南
-description: SuperClaude 命令组的完整使用文档
-tags: [commands, sc, superclaude, workflow, automation]
-created: 2025-11-04
----
-
 # SuperClaude (sc) Commands 完整指南
 
 SuperClaude 是一个强大的命令组,提供了 24 个专业级开发命令,涵盖代码分析、工作流管理、系统编排等多个领域。所有命令都采用 `/sc:` 前缀。
@@ -1103,9 +1096,6 @@ SuperClaude 命令广泛集成了多个 MCP Server,以提供增强的功能:
 
 ## 学习资源
 
-- [Slash Commands 完整指南](Level-3-Extension-Systems/Slash-Commands-Guide.md)
-- [MCP Server 集成](Level-3-Extension-Systems/MCP-Integration.md)
-- [Sub Agents 系统](Level-3-Extension-Systems/Sub-Agents.md)
 
 ---
 
