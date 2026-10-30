@@ -39,11 +39,10 @@
   - GitHub 集成命令
   - BMad 业务敏捷框架
 
-- **[SKILLS.md](SKILLS.md)** - 19 个 Claude Code Skills 索引
-  - 文档处理（docx、pdf、xlsx、pptx 等）
-  - 艺术设计（algorithmic-art、canvas-design 等）
-  - 前端 Web（artifacts-builder、webapp-testing 等）
-  - 内容分析与开发工具
+- **[SKILLS.md](SKILLS.md)** - 3 个自建 Skills 索引
+  - video-downloader 视频下载
+  - source-tracing 信源溯源
+  - obsidian-wikilinks-converter WikiLink 转换
 
 ### 📁 Skills 文档
 

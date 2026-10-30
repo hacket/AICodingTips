@@ -24,7 +24,7 @@
 循序渐进的中文学习路径：
 
 - [01-Core 核心功能](ClaudeCode/01-Core/) - 安装、基本用法、命令参考、CLAUDE.md 指南
-- [02-Extensions 扩展系统](ClaudeCode/02-Extensions/) - Sub-Agents、MCP、Hooks，及 [COMMANDS.md](ClaudeCode/02-Extensions/COMMANDS.md)（120+ 命令）与 [SKILLS.md](ClaudeCode/02-Extensions/SKILLS.md)（19 个技能）
+- [02-Extensions 扩展系统](ClaudeCode/02-Extensions/) - Sub-Agents、MCP、Hooks，及 [COMMANDS.md](ClaudeCode/02-Extensions/COMMANDS.md)（120+ 命令）与 [SKILLS.md](ClaudeCode/02-Extensions/SKILLS.md)（3 个自建技能）
 - [03-Best-Practices 最佳实践](ClaudeCode/03-Best-Practices/) - 官方建议、使用技巧、开源项目
 
 ### [Prompt Engineering 示例集](Prompt%20Engineering/)

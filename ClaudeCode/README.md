@@ -46,11 +46,10 @@ ClaudeCode/
    - `/gh:review-pr` - 自动化 PR 审查
    - 更多命令详见文档...
 
-2. **[Skills](02-Extensions/SKILLS.md)** - 19 个专业技能包
-   - `docx/pdf/xlsx/pptx` - 文档处理
-   - `algorithmic-art` - 算法艺术创作
-   - `deep-reading-analyst` - 深度阅读分析
-   - 更多 Skills 详见文档...
+2. **[Skills](02-Extensions/SKILLS.md)** - 3 个自建技能包
+   - `video-downloader` - 视频下载
+   - `source-tracing` - 信源溯源
+   - `obsidian-wikilinks-converter` - WikiLink 转换
 
 3. **MCP 服务器** - 连接外部服务
    - [MCP 基础与使用](02-Extensions/03-MCP基础与使用.md)
