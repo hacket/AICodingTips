@@ -13,6 +13,7 @@ Prompt Engineering/
 ├── 开发/          # 代码开发类 (5 个精选)
 ├── 学习/          # 学习教育类 (7 个精选 + QuickLearn/ 系列)
 ├── AI/            # AI 分析类 (2 个精选)
+├── NotebookLM/     # NotebookLM 提示词
 └── 其他/          # 其他实用工具 (3 个精选)
 ```
 
