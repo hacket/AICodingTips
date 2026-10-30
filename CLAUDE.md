@@ -18,5 +18,5 @@
 
 ## Claude Code 工作约定
 
-- 本仓已配置 120+ Commands 与 3 个自建 Skills，索引见 `ClaudeCode/02-Extensions/COMMANDS.md` 与 `SKILLS.md`
+- 本仓已配置 120+ Commands 与 4 个 Skills（含根 `skills/` 的 android-coding-standards），索引见 `ClaudeCode/02-Extensions/COMMANDS.md` 与 `SKILLS.md`
 - 常驻规则改动一律改 AGENTS.md，本文件只追加 Claude Code 专属内容

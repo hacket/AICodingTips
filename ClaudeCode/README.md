@@ -46,7 +46,8 @@ ClaudeCode/
    - `/gh:review-pr` - 自动化 PR 审查
    - 更多命令详见文档...
 
-2. **[Skills](02-Extensions/SKILLS.md)** - 3 个自建技能包
+2. **[Skills](02-Extensions/SKILLS.md)** - 4 个技能包
+   - `android-coding-standards` - Android 编码规范（根 skills/，多 agent 通用）
    - `video-downloader` - 视频下载
    - `source-tracing` - 信源溯源
    - `obsidian-wikilinks-converter` - WikiLink 转换

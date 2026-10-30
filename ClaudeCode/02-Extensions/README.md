@@ -39,7 +39,8 @@
   - GitHub 集成命令
   - BMad 业务敏捷框架
 
-- **[SKILLS.md](SKILLS.md)** - 3 个自建 Skills 索引
+- **[SKILLS.md](SKILLS.md)** - 4 个 Skills 索引
+  - android-coding-standards Android 编码规范（根 skills/）
   - video-downloader 视频下载
   - source-tracing 信源溯源
   - obsidian-wikilinks-converter WikiLink 转换

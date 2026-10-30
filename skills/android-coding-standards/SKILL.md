@@ -60,7 +60,9 @@ com.company.app/
 - [ ] 无内存泄漏；耗时操作在后台线程；敏感数据加密
 - [ ] 核心逻辑有单测；复杂逻辑有注释
 
-## 深入参考（随仓安装时可访问）
+## 深入参考
+
+以下链接位于本仓库内：clone 或 symlink 安装时可访问；`npx skills add` 仅复制本 skill 目录，链接不随行，需要全文时到仓库 `docs/Android/` 与 `ClaudeCode/01-Core/07-Android编码规范.md` 查看。
 
 - [阿里巴巴 Android 开发手册](../../docs/Android/阿里巴巴Android%20开发手册.pdf)
 - [详细开发规范](../../docs/Android/alibaba-android-development-standards.md)

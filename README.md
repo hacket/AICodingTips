@@ -30,6 +30,7 @@ npx skills add hacket/AICodingTips
 # Claude Code（项目级）
 ln -s ../../skills/android-coding-standards .claude/skills/android-coding-standards
 # Codex / Gemini CLI / Cursor 等互操作路径
+mkdir -p ~/.agents/skills ~/.codex/skills
 ln -s <本仓库路径>/skills/android-coding-standards ~/.agents/skills/android-coding-standards
 ln -s <本仓库路径>/skills/android-coding-standards ~/.codex/skills/android-coding-standards
 ```
